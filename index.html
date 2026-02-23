@@ -3,35 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tlön, Uqbar, Orbis Tertius — Jorge Luis Borges</title>
+<title>A Collection of Stories</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&display=swap&text=AHIST" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
 <style>
-/* ===== CSS Custom Properties ===== */
-:root {
-  --bg: #1a1410;
-  --text: #d4c5a9;
-  --accent: #8b7355;
-  --heading: #c9a96e;
-  --glow: #c9a96e;
-  --star-opacity: 0;
-  --progress: 0;
-}
-
-/* ===== Reset & Base ===== */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-html { scroll-behavior: smooth; overflow-x: hidden; }
+html { scroll-behavior: smooth; }
 
 body {
   font-family: 'EB Garamond', Georgia, 'Times New Roman', serif;
-  background-color: var(--bg);
-  color: var(--text);
-  line-height: 1.85;
-  font-size: clamp(1.05rem, 1.15vw + 0.6rem, 1.3rem);
-  transition: background-color 0.8s ease;
+  background-color: #0a0a0f;
+  color: #c8bfa8;
   min-height: 100vh;
   overflow-x: hidden;
 }
@@ -39,679 +22,800 @@ body {
 /* ===== Star Field ===== */
 .star-field {
   position: fixed; inset: 0;
-  opacity: var(--star-opacity);
-  transition: opacity 1.5s ease;
   pointer-events: none; z-index: 0;
+  opacity: 0.4;
 }
-
 .star-field .star-layer { position: absolute; inset: 0; }
-
 .star-field .star-layer:nth-child(1) {
   background-image:
-    radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.8), transparent),
-    radial-gradient(1px 1px at 25% 45%, rgba(255,255,255,0.6), transparent),
-    radial-gradient(1.5px 1.5px at 40% 10%, rgba(255,255,255,0.9), transparent),
-    radial-gradient(1px 1px at 55% 65%, rgba(255,255,255,0.5), transparent),
-    radial-gradient(1px 1px at 70% 30%, rgba(255,255,255,0.7), transparent),
-    radial-gradient(1.5px 1.5px at 85% 80%, rgba(255,255,255,0.6), transparent),
-    radial-gradient(1px 1px at 15% 75%, rgba(255,255,255,0.8), transparent),
-    radial-gradient(1px 1px at 90% 15%, rgba(255,255,255,0.5), transparent),
-    radial-gradient(1px 1px at 50% 50%, rgba(255,255,255,0.7), transparent),
-    radial-gradient(1.5px 1.5px at 35% 90%, rgba(255,255,255,0.6), transparent),
-    radial-gradient(1px 1px at 65% 5%, rgba(255,255,255,0.8), transparent),
-    radial-gradient(1px 1px at 5% 55%, rgba(255,255,255,0.5), transparent),
-    radial-gradient(1px 1px at 78% 42%, rgba(255,255,255,0.7), transparent),
-    radial-gradient(1.5px 1.5px at 22% 88%, rgba(255,255,255,0.4), transparent),
-    radial-gradient(1px 1px at 92% 62%, rgba(255,255,255,0.6), transparent),
-    radial-gradient(1px 1px at 48% 28%, rgba(255,255,255,0.5), transparent);
+    radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1px 1px at 25% 45%, rgba(255,255,255,0.5), transparent),
+    radial-gradient(1.5px 1.5px at 40% 10%, rgba(255,255,255,0.8), transparent),
+    radial-gradient(1px 1px at 55% 65%, rgba(255,255,255,0.4), transparent),
+    radial-gradient(1px 1px at 70% 30%, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1.5px 1.5px at 85% 80%, rgba(255,255,255,0.5), transparent),
+    radial-gradient(1px 1px at 15% 75%, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1px 1px at 90% 15%, rgba(255,255,255,0.4), transparent),
+    radial-gradient(1px 1px at 50% 50%, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1px 1px at 78% 42%, rgba(255,255,255,0.5), transparent);
   animation: starDrift1 120s linear infinite;
 }
-
 .star-field .star-layer:nth-child(2) {
   background-image:
-    radial-gradient(1px 1px at 12% 32%, rgba(200,200,255,0.6), transparent),
-    radial-gradient(1.5px 1.5px at 28% 58%, rgba(200,200,255,0.5), transparent),
-    radial-gradient(1px 1px at 62% 18%, rgba(200,200,255,0.7), transparent),
-    radial-gradient(1px 1px at 82% 72%, rgba(200,200,255,0.4), transparent),
-    radial-gradient(1px 1px at 45% 85%, rgba(200,200,255,0.6), transparent),
-    radial-gradient(1.5px 1.5px at 8% 48%, rgba(200,200,255,0.5), transparent),
-    radial-gradient(1px 1px at 72% 92%, rgba(200,200,255,0.7), transparent),
-    radial-gradient(1px 1px at 38% 12%, rgba(200,200,255,0.4), transparent),
-    radial-gradient(2px 2px at 55% 38%, rgba(200,200,255,0.3), transparent),
-    radial-gradient(1px 1px at 95% 45%, rgba(200,200,255,0.5), transparent);
+    radial-gradient(1px 1px at 12% 32%, rgba(200,200,255,0.5), transparent),
+    radial-gradient(1.5px 1.5px at 28% 58%, rgba(200,200,255,0.4), transparent),
+    radial-gradient(1px 1px at 62% 18%, rgba(200,200,255,0.6), transparent),
+    radial-gradient(1px 1px at 82% 72%, rgba(200,200,255,0.3), transparent),
+    radial-gradient(1px 1px at 45% 85%, rgba(200,200,255,0.5), transparent),
+    radial-gradient(1px 1px at 72% 92%, rgba(200,200,255,0.6), transparent),
+    radial-gradient(2px 2px at 55% 38%, rgba(200,200,255,0.2), transparent);
   animation: starDrift2 180s linear infinite;
 }
-
-.star-field .star-layer:nth-child(3) {
-  background-image:
-    radial-gradient(2px 2px at 20% 60%, rgba(180,160,255,0.5), transparent),
-    radial-gradient(2px 2px at 60% 40%, rgba(255,200,150,0.4), transparent),
-    radial-gradient(2.5px 2.5px at 80% 20%, rgba(180,160,255,0.3), transparent),
-    radial-gradient(2px 2px at 40% 80%, rgba(255,200,150,0.3), transparent),
-    radial-gradient(2px 2px at 10% 90%, rgba(180,160,255,0.4), transparent);
-  animation: starTwinkle 4s ease-in-out infinite alternate;
-}
-
 @keyframes starDrift1 { from { transform: translate(0,0); } to { transform: translate(-30px,-20px); } }
 @keyframes starDrift2 { from { transform: translate(0,0); } to { transform: translate(20px,-30px); } }
-@keyframes starTwinkle { 0% { opacity: 0.5; } 100% { opacity: 1; } }
 
-/* ===== Floating Geometric Shapes ===== */
-.floating-shapes {
-  position: fixed; inset: 0;
-  pointer-events: none; z-index: 0;
-  opacity: var(--star-opacity);
-  transition: opacity 2s ease;
-}
-
-.floating-shape {
-  position: absolute;
-  border: 1px solid rgba(201, 169, 110, 0.15);
-  animation: floatShape 20s ease-in-out infinite;
-}
-.floating-shape:nth-child(1) { width:60px; height:60px; top:15%; left:5%; border-radius:50%; animation-duration:25s; }
-.floating-shape:nth-child(2) { width:40px; height:40px; top:40%; right:8%; transform:rotate(45deg); animation-duration:18s; animation-delay:-5s; }
-.floating-shape:nth-child(3) { width:80px; height:80px; bottom:25%; left:10%; border-radius:50%; border-style:dashed; animation-duration:30s; animation-delay:-10s; }
-.floating-shape:nth-child(4) { width:30px; height:30px; top:60%; right:15%; animation-duration:22s; animation-delay:-3s; }
-.floating-shape:nth-child(5) { width:50px; height:50px; top:80%; left:20%; border-radius:50%; animation-duration:28s; animation-delay:-8s; }
-
-@keyframes floatShape {
-  0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.4; }
-  25% { transform: translateY(-30px) rotate(90deg); opacity: 0.7; }
-  50% { transform: translateY(-10px) rotate(180deg); opacity: 0.3; }
-  75% { transform: translateY(-40px) rotate(270deg); opacity: 0.6; }
-}
-
-/* ===== Labyrinth ===== */
-.labyrinth-container {
-  position: fixed; bottom: -100px; right: -100px;
-  width: 400px; height: 400px;
-  opacity: 0; transition: opacity 2s ease;
-  pointer-events: none; z-index: 0;
-}
-.labyrinth-container.visible { opacity: 0.08; }
-.labyrinth-container svg { width: 100%; height: 100%; animation: labyrinthRotate 120s linear infinite; }
-@keyframes labyrinthRotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-
-/* ===== Content Container ===== */
-.content {
-  position: relative; z-index: 1;
-  max-width: 720px;
+/* ===== Gallery Layout ===== */
+.gallery {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
   margin: 0 auto;
   padding: 0 clamp(1.5rem, 4vw, 3rem);
 }
 
-/* ===== Hero Section ===== */
-.hero {
-  min-height: 100vh;
-  display: flex; flex-direction: column;
-  align-items: center; justify-content: center;
+.gallery-header {
   text-align: center;
-  position: relative; padding: 2rem;
+  padding: 4vh 2rem 2vh;
+  transition: padding 0.8s ease, opacity 0.8s ease;
 }
 
-.hero-ornament-top {
-  color: var(--accent);
-  font-size: 1.5rem;
+.gallery-header--compact {
+  padding: 2vh 2rem 1vh;
+}
+
+.gallery-header--compact .gallery-title {
+  font-size: clamp(1.2rem, 2.5vw + 0.3rem, 2rem);
+  margin: 0.8rem 0 0.5rem;
+}
+
+.gallery-header--compact .gallery-subtitle {
+  font-size: clamp(0.85rem, 1.2vw, 1rem);
+}
+
+.gallery-ornament {
+  color: #6b5b45;
+  font-size: 1.2rem;
   letter-spacing: 0.5em;
   opacity: 0;
-  animation: fadeInSlow 2s ease 0.5s forwards;
+  animation: fadeIn 2s ease 0.3s forwards;
 }
 
-.hero-title {
+.gallery-title {
   font-family: 'Cinzel', Georgia, serif;
-  font-size: clamp(2rem, 5vw + 1rem, 4.5rem);
+  font-size: clamp(1.8rem, 4vw + 0.5rem, 3.5rem);
   font-weight: 400;
-  color: var(--heading);
-  letter-spacing: 0.08em;
-  line-height: 1.2;
-  margin: 1.5rem 0;
+  color: #c9a96e;
+  letter-spacing: 0.1em;
+  line-height: 1.3;
+  margin: 1.5rem 0 1rem;
   opacity: 0;
-  animation: fadeInSlow 2.5s ease 0.8s forwards;
+  animation: fadeIn 2.5s ease 0.6s forwards;
+  transition: font-size 0.8s ease, margin 0.8s ease;
 }
 
-.hero-reflection {
-  font-family: 'Cinzel', Georgia, serif;
-  font-size: clamp(2rem, 5vw + 1rem, 4.5rem);
-  font-weight: 400;
-  color: var(--heading);
-  letter-spacing: 0.08em;
-  line-height: 1.2;
-  transform: scaleY(-1);
-  opacity: 0;
-  animation: fadeInReflection 3s ease 1.2s forwards;
-  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.3), transparent);
-  mask-image: linear-gradient(to bottom, rgba(0,0,0,0.3), transparent);
-  user-select: none;
-  margin-top: -0.5rem;
-}
-
-.hero-author {
-  font-family: 'Cinzel', Georgia, serif;
-  font-size: clamp(0.85rem, 1.1vw, 1.1rem);
-  color: var(--accent);
-  letter-spacing: 0.35em;
-  text-transform: uppercase;
-  margin-top: 2rem;
-  opacity: 0;
-  animation: fadeInSlow 2s ease 1.8s forwards;
-}
-
-@keyframes fadeInSlow { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes fadeInReflection { from { opacity: 0; } to { opacity: 0.15; } }
-@keyframes gentleBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
-
-/* ===== Sections ===== */
-.text-section { padding: 6rem 0 4rem; position: relative; }
-
-.section-ornament { text-align: center; margin-bottom: 2rem; opacity: 0.4; }
-
-/* Vintage ornaments: sections 0-1 */
-[data-section="0"] .section-ornament::before,
-[data-section="1"] .section-ornament::before {
-  content: "\2736  \2022  \2736";
-  color: var(--accent); letter-spacing: 0.5em; font-size: 0.8rem;
-}
-/* Transitional ornaments: sections 2-3 */
-[data-section="2"] .section-ornament::before,
-[data-section="3"] .section-ornament::before {
-  content: "\25C7  \2014\2014\2014  \25C7";
-  color: var(--accent); letter-spacing: 0.3em; font-size: 0.9rem;
-}
-/* Cosmic ornaments: sections 4+ */
-[data-section="4"] .section-ornament::before,
-[data-section="5"] .section-ornament::before,
-[data-section="6"] .section-ornament::before,
-[data-section="7"] .section-ornament::before {
-  content: "\2727  \2729  \2727";
-  color: var(--glow); letter-spacing: 0.5em; font-size: 1rem;
-}
-
-.section-title {
-  font-family: 'Cinzel', Georgia, serif;
-  font-size: clamp(1.2rem, 2.2vw, 1.8rem);
-  font-weight: 400;
-  color: var(--heading);
-  text-align: center;
-  margin-bottom: 3rem;
-  letter-spacing: 0.12em;
-}
-.section-title::after {
-  content: ''; display: block;
-  width: 60px; height: 1px;
-  background: var(--accent);
-  margin: 1rem auto 0; opacity: 0.5;
-}
-
-/* ===== Paragraphs ===== */
-.text-section p { margin-bottom: 1.5em; text-align: justify; hyphens: auto; text-indent: 1.5em; }
-.text-section p:first-of-type { text-indent: 0; }
-
-/* ===== Drop Caps ===== */
-.drop-cap {
-  float: left;
-  font-size: 4.2em;
-  line-height: 0.7;
-  padding-right: 0.1em;
-  padding-top: 0.05em;
-  color: var(--heading);
-  font-family: 'Cinzel Decorative', Georgia, serif;
-  font-weight: 700;
-  font-style: normal;
-}
-
-/* Cosmic sections: subtle glow */
-[data-section="4"] .drop-cap,
-[data-section="5"] .drop-cap,
-[data-section="6"] .drop-cap,
-[data-section="7"] .drop-cap {
-  text-shadow: 0 0 20px rgba(201, 169, 110, 0.4);
-}
-
-/* ===== Reveal Animation ===== */
-.reveal {
-  opacity: 0;
-  transform: translateY(25px);
-  transition: opacity 0.9s ease, transform 0.9s ease;
-}
-.reveal.visible { opacity: 1; transform: translateY(0); }
-
-.text-section p.reveal:nth-child(2) { transition-delay: 0.05s; }
-.text-section p.reveal:nth-child(3) { transition-delay: 0.1s; }
-.text-section p.reveal:nth-child(4) { transition-delay: 0.15s; }
-.text-section p.reveal:nth-child(5) { transition-delay: 0.2s; }
-
-/* ===== Glowing Text ===== */
-.glow-text {
-  color: var(--glow);
+.gallery-subtitle {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  color: #8b7355;
   font-style: italic;
-  transition: text-shadow 0.5s ease, color 0.5s ease;
-}
-.visible .glow-text { animation: textGlow 3s ease-in-out infinite alternate; }
-@keyframes textGlow {
-  0% { text-shadow: 0 0 4px rgba(201, 169, 110, 0.2); }
-  100% { text-shadow: 0 0 15px rgba(201, 169, 110, 0.5), 0 0 30px rgba(201, 169, 110, 0.2); }
+  opacity: 0;
+  animation: fadeIn 2s ease 1.2s forwards;
+  transition: font-size 0.8s ease;
 }
 
-/* ===== Paper texture (vintage) ===== */
-.paper-texture {
-  position: fixed; inset: 0;
-  pointer-events: none; z-index: 0; opacity: 0.03;
-  background-image: repeating-linear-gradient(
-    0deg, transparent, transparent 2px,
-    rgba(139, 115, 85, 0.1) 2px, rgba(139, 115, 85, 0.1) 3px
-  );
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Constellation Container ===== */
+.constellation {
+  position: relative;
+  width: 100%;
+  min-height: 65vh;
+  margin-bottom: 2rem;
+}
+
+.constellation svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.constellation svg line {
   transition: opacity 1.5s ease;
 }
 
-/* Vintage ruled lines */
-[data-section="0"]::before, [data-section="1"]::before {
-  content: ''; position: absolute; top: 0; left: 50%;
-  transform: translateX(-50%);
-  width: 200px; height: 1px;
-  background: linear-gradient(to right, transparent, var(--accent), transparent);
-  opacity: 0.3;
+/* ===== Node Base ===== */
+.node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 2;
+  cursor: default;
 }
 
-/* Transitional shimmer */
-[data-section="2"] .reveal.visible,
-[data-section="3"] .reveal.visible {
-  animation: subtleShimmer 4s ease-in-out 1;
-}
-@keyframes subtleShimmer {
-  0% { text-shadow: none; } 50% { text-shadow: 0 0 30px rgba(201, 169, 110, 0.05); } 100% { text-shadow: none; }
+.node--hidden {
+  opacity: 0;
+  pointer-events: none;
 }
 
-/* ===== Progress Bar ===== */
-.progress-bar {
-  position: fixed; top: 0; left: 0;
-  height: 2px;
-  background: linear-gradient(to right, var(--accent), var(--glow));
-  z-index: 100;
-  width: calc(var(--progress) * 100%);
-  transition: width 0.1s linear;
+.node--revealing {
+  opacity: 0;
+  animation: nodeReveal 1.5s ease forwards;
+}
+
+@keyframes nodeReveal {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.7); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+.node--visible {
+  opacity: 1;
+}
+
+/* ===== Node Star Dot ===== */
+.node-star {
+  width: 8px;
+  height: 8px;
+  margin: 0 auto 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #c9a96e, transparent);
+  box-shadow: 0 0 6px rgba(201,169,110,0.4);
+  animation: nodeBreath 3s ease-in-out infinite alternate;
+}
+
+@keyframes nodeBreath {
+  0% { box-shadow: 0 0 4px rgba(201,169,110,0.2); }
+  100% { box-shadow: 0 0 15px rgba(201,169,110,0.5), 0 0 30px rgba(201,169,110,0.2); }
+}
+
+/* ===== Node Title ===== */
+.node-link {
+  text-decoration: none;
+  color: #c9a96e;
+}
+.node-link:hover { color: #dfc07a; }
+
+.node-title {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 0.8rem;
+  color: inherit;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  display: block;
+  max-width: 130px;
+  margin: 0 auto;
+}
+
+span.node-link {
+  cursor: default;
+}
+span.node-link:hover { color: #c9a96e; }
+
+/* ===== Checkmark Button ===== */
+.node-check {
+  position: absolute;
+  top: -6px;
+  right: -16px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid rgba(139,115,85,0.4);
+  background: rgba(10,10,15,0.8);
+  color: rgba(139,115,85,0.4);
+  font-size: 0.65rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  line-height: 1;
+  padding: 0;
+}
+.node-check:hover {
+  border-color: #c9a96e;
+  color: #c9a96e;
+  background: rgba(201,169,110,0.1);
+}
+
+/* ===== Node Read State ===== */
+.node--read .node-star {
+  animation: none;
+  box-shadow: 0 0 15px rgba(201,169,110,0.5);
+  background: radial-gradient(circle, #dfc07a, #c9a96e 60%, transparent);
+  width: 10px;
+  height: 10px;
+}
+
+.node--read .node-check {
+  border-color: #c9a96e;
+  color: #c9a96e;
+  background: rgba(201,169,110,0.15);
+}
+
+.node--read .node-title {
+  color: #dfc07a;
+}
+
+/* ===== Node Author Surname ===== */
+.node-author {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 0.55rem;
+  color: #8b7355;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-top: 2px;
+  display: block;
+  max-width: 130px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 /* ===== Footer ===== */
-.footer {
+.gallery-footer {
   font-family: 'Cinzel', Georgia, serif;
   text-align: center;
-  padding: 6rem 2rem 4rem;
-  color: var(--accent);
-  font-size: 0.8rem;
+  padding: 1rem 2rem 2rem;
+  color: #6b5b45;
+  font-size: 0.7rem;
   letter-spacing: 0.15em;
-  opacity: 0.5;
+  opacity: 0.4;
 }
-.footer .ornament { font-size: 1.2rem; margin-bottom: 1rem; letter-spacing: 0.5em; }
+
+/* ===== Noscript Fallback ===== */
+.noscript-list {
+  list-style: none;
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 0 2rem;
+}
+.noscript-list li {
+  padding: 0.8rem 0;
+  border-bottom: 1px solid rgba(139,115,85,0.15);
+}
+.noscript-list a {
+  color: #c9a96e;
+  text-decoration: none;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 0.95rem;
+}
+.noscript-list a:hover { text-decoration: underline; }
+.noscript-list .noscript-author {
+  color: #8b7355;
+  font-size: 0.8rem;
+  margin-left: 0.5rem;
+}
 
 /* ===== Responsive ===== */
-@media (max-width: 600px) {
-  .text-section { padding: 4rem 0 2rem; }
-  .drop-cap { font-size: 3.4em; }
-  .hero { min-height: 90vh; }
-  .labyrinth-container { width: 250px; height: 250px; bottom: -60px; right: -60px; }
+@media (max-width: 768px) {
+  .constellation {
+    min-height: 120vh;
+  }
+  .node-title {
+    font-size: 0.7rem;
+    max-width: 100px;
+  }
+  .gallery-header { padding: 3vh 1rem 1.5vh; }
+  .gallery-header--compact { padding: 1.5vh 1rem 1vh; }
+}
+
+@media (max-width: 480px) {
+  .constellation {
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.2rem;
+    padding: 1rem 0;
+  }
+  .constellation svg { display: none; }
+  .node {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    text-align: left;
+    width: 100%;
+    max-width: 280px;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .node--revealing {
+    animation: nodeRevealMobile 0.8s ease forwards;
+  }
+  @keyframes nodeRevealMobile {
+    from { opacity: 0; transform: translateX(-10px); }
+    to { opacity: 1; transform: none; }
+  }
+  .node-star {
+    margin: 0;
+    flex-shrink: 0;
+  }
+  .node-title {
+    font-size: 0.75rem;
+    max-width: none;
+    text-align: left;
+  }
+  .node-check {
+    position: relative;
+    top: auto;
+    right: auto;
+    flex-shrink: 0;
+    order: -1;
+  }
+  .node[data-depth="1"] { padding-left: 1rem; }
+  .node[data-depth="2"] { padding-left: 2rem; }
+  .node[data-depth="3"] { padding-left: 3rem; }
+  .node[data-depth="4"] { padding-left: 4rem; }
+  .node[data-depth="5"] { padding-left: 5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-  .reveal { opacity: 1; transform: none; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .node, .node--revealing, .node--visible {
+    opacity: 1 !important;
+  }
+  .node--hidden {
+    opacity: 0 !important;
+  }
+  .gallery-ornament, .gallery-title, .gallery-subtitle { opacity: 1; }
 }
 </style>
 </head>
 <body>
 
-<div class="progress-bar"></div>
-
 <div class="star-field">
   <div class="star-layer"></div>
   <div class="star-layer"></div>
-  <div class="star-layer"></div>
 </div>
 
-<div class="floating-shapes">
-  <div class="floating-shape"></div>
-  <div class="floating-shape"></div>
-  <div class="floating-shape"></div>
-  <div class="floating-shape"></div>
-  <div class="floating-shape"></div>
-</div>
+<div class="gallery">
 
-<div class="paper-texture"></div>
-
-<div class="labyrinth-container">
-  <svg viewBox="0 0 200 200">
-    <g stroke="currentColor" fill="none" stroke-width="0.5" opacity="0.6">
-      <circle cx="100" cy="100" r="95"/>
-      <circle cx="100" cy="100" r="85"/>
-      <circle cx="100" cy="100" r="75"/>
-      <circle cx="100" cy="100" r="65"/>
-      <circle cx="100" cy="100" r="55"/>
-      <circle cx="100" cy="100" r="45"/>
-      <circle cx="100" cy="100" r="35"/>
-      <circle cx="100" cy="100" r="25"/>
-      <circle cx="100" cy="100" r="15"/>
-      <circle cx="100" cy="100" r="5"/>
-      <line x1="100" y1="5" x2="100" y2="30"/>
-      <line x1="100" y1="40" x2="100" y2="55"/>
-      <line x1="100" y1="70" x2="100" y2="85"/>
-      <path d="M 100 15 A 85 85 0 0 1 185 100"/>
-      <path d="M 100 25 A 75 75 0 0 0 25 100"/>
-      <path d="M 100 35 A 65 65 0 0 1 165 100"/>
-      <path d="M 100 45 A 55 55 0 0 0 45 100"/>
-      <path d="M 100 55 A 45 45 0 0 1 145 100"/>
-      <path d="M 100 65 A 35 35 0 0 0 65 100"/>
-      <path d="M 100 75 A 25 25 0 0 1 125 100"/>
-      <line x1="5" y1="100" x2="40" y2="100" opacity="0.3"/>
-      <line x1="160" y1="100" x2="195" y2="100" opacity="0.3"/>
-      <line x1="100" y1="160" x2="100" y2="195" opacity="0.3"/>
-    </g>
-  </svg>
-</div>
-
-<div class="content">
-
-  <header class="hero" id="hero">
-    <div class="hero-ornament-top">✶ · ✶</div>
-    <h1 class="hero-title">Tlön, Uqbar,<br>Orbis Tertius</h1>
-    <div class="hero-reflection" aria-hidden="true">Tlön, Uqbar,<br>Orbis Tertius</div>
-    <p class="hero-author">Jorge Luis Borges</p>
+  <header class="gallery-header">
+    <div class="gallery-ornament">✧ · ✧</div>
+    <h1 class="gallery-title">A Collection of Stories</h1>
+    <p class="gallery-subtitle">A constellation of fiction, revealed as you read</p>
   </header>
 
+  <div class="constellation"></div>
 
-    <section id="section-mirror" class="text-section" data-section="0">
-      <div class="section-ornament"></div>
-      <h2 class="section-title reveal">The Mirror &amp; The Encyclopedia</h2>
-      <p class="reveal"><span class="drop-cap">I</span> owe the discovery of Uqbar to the conjunction of a mirror and an encyclopedia. The mirror troubled the depths of a corridor in a country house on Gaona Street in Ramos Mejía; the encyclopedia is fallaciously called The Anglo-American Cyclopaedia (New York, 1917) and is a literal but delinquent reprint of the Encyclopaedia Britannica of 1902. The event took place some five years ago. Bioy Casares had had dinner with me that evening and we became lengthily engaged in a vast polemic concerning the composition of a novel in the first person, whose narrator would omit or disfigure the facts and indulge in various contradictions which would permit a few readers-very few readers-to perceive an atrocious or banal reality. From the remote depths of the corridor, the mirror spied upon us. We discovered (such a discovery is inevitable in the late hours of the night) that mirrors have something monstrous about them. Then Bioy Casares recalled that one of the heresiarchs of Uqbar had declared that <span class="glow-text">mirrors and copulation are abominable</span>, because they increase the number of men. I asked him the origin of this memorable observation and he answered that it was reproduced in The Anglo-American Cyclopaedia, in its article on Uqbar. The house (which we had rented furnished) had a set of this work. On the last pages of Volume XL VI we found an article on Upsala; on the first pages of Volume XLVII, one on Ural-Altaic Languages, but not a word about Uqbar. Bioy, a bit taken aback, consulted the volumes of the index. In vain he exhausted all of the imaginable spellings: Ukbar, Ucbar, Ooqbar, Ookbar, Oukbahr.... Before leaving, he told me that it was a region of Iraq or of Asia Minor. I must confess that I agreed with some discomfort. I conjectured that this undocumented country and its anonymous heresiarch were a fiction devised by Bioy&#x27;s modesty in order to justify a statement. The fruitless examination of one of Justus Perthes&#x27; atlases fortified my doubt.</p>
-    </section>
+  <noscript>
+    <ul class="noscript-list">
+      <li><a href="tlon.html">Tlön, Uqbar, Orbis Tertius</a><span class="noscript-author">— Jorge Luis Borges</span></li>
+      <li><a href="library-of-babel.html">The Library of Babel</a><span class="noscript-author">— Jorge Luis Borges</span></li>
+      <li><a href="garden-of-forking-paths.html">The Garden of Forking Paths</a><span class="noscript-author">— Jorge Luis Borges</span></li>
+      <li><a href="the-aleph.html">The Aleph</a><span class="noscript-author">— Jorge Luis Borges</span></li>
+      <li><a href="in-the-penal-colony.html">In the Penal Colony</a><span class="noscript-author">— Franz Kafka</span></li>
+      <li><a href="patriotism.html">Patriotism</a><span class="noscript-author">— Yukio Mishima</span></li>
+    </ul>
+  </noscript>
 
-    <section id="section-entry" class="text-section" data-section="1">
-      <div class="section-ornament"></div>
-      <h2 class="section-title reveal">The Elusive Entry</h2>
-      <p class="reveal"><span class="drop-cap">T</span>he following day, Bioy called me from Buenos Aires. He told me he had before him the article on Uqbar, in Volume XLVI of the encyclopedia. The heresiarch&#x27;s name was not forthcoming, but there was a note on his doctrine, formulated in words almost identical to those he had repeated, though perhaps literarily inferior. He had recalled: <span class="glow-text">Copulation and mirrors are abominable</span>. The text of the encyclopedia said: For one of those gnostics, <span class="glow-text">the visible universe was an illusion</span> or (more precisely) a sophism. <span class="glow-text">Mirrors and fatherhood are abominable</span> because they multiply and disseminate that universe. I told him, in all truthfulness, that I should like to see that article. A few days later he brought it. This surprised me, since the scrupulous cartographical indices of Ritter&#x27;s Erdkunde were plentifully ignorant of the name Uqbar.</p>
-      <p class="reveal">The tome Bioy brought was, in fact, Volume XL VI of the Anglo-American Cyclopaedia. On the half-title page and the spine, the alphabetical marking (Tor-Ups) was that of our copy, but, instead of 917, it contained 921 pages. These four additional pages made up the article on Uqbar, which (as the reader will have noticed) was not indicated by the alphabetical marking.</p>
-      <p class="reveal">We later determined that there was no other difference between the volumes. Both of them (as I believe I have indicated) are reprints of the tenth Encyclopaedia Britannica. Bioy had acquired his copy at some sale or other.</p>
-      <p class="reveal">We read the article with some care. The passage recalled by Bioy was perhaps the only surprising one. The rest of it seemed very plausible, quite in keeping with the general tone of the work and (as is natural) a bit boring.</p>
-      <p class="reveal">Reading it over again, we discovered beneath its rigorous prose a fundamental vagueness. Of the fourteen names which figured in the geographical part, we only recognized three-Khorasan, Armenia, Erzerum-interpolated in the text in an ambiguous way. Of the historical names, only one: the impostor magician Smerdis, invoked more as a metaphor. The note seemed to fix the boundaries of Uqbar, but its nebulous reference points were rivers and craters and mountain ranges of that same region. We read, for example, that the lowlands of Tsai Khaldun and the Axa Delta marked the southern frontier and that on the islands of the delta wild horses procreate.</p>
-      <p class="reveal">All this, on the first part of page 918. In the historical section (page 920) we learned that as a result of the religious persecutions of the thirteenth century, the orthodox believers sought refuge on these islands, where to this day their obelisks remain and where it is not uncommon to unearth their stone mirrors.</p>
-      <p class="reveal">The section on Language and Literature was brief. Only one trait is worthy of recollection: it noted that the literature of Uqbar was one of fantasy and that its epics and legends never referred to reality, but to the two imaginary regions of Mlejnas and Tlön...</p>
-      <p class="reveal">The bibliography enumerated four volumes which we have not yet found, though the third-Silas Haslam: History of the Land Called Uqbar, 1874-figures in the catalogues of Bernard Quaritch&#x27;s book shop. The first, Lesbare und lesenswerthe Bemerkungen iiber das Land U kkbar in Klein-Asien, dates from 1641 and is the work of Johannes Valentinus Andrea. This fact is significant; a few years later, I came upon that name in the unsuspected pages of De Quincey (Writings, Volume XIII) and learned that it belonged to a German theologian who, in the early seventeenth century, described the imaginary community of Rosae Crucis-a community that others founded later, in imitation of what he had prefigured.</p>
-      <p class="reveal">That night we visited the National Library. In vain we exhausted atlases, catalogues, annuals of geographical societies, travelers&#x27; and historians&#x27; memoirs: no one had ever been in Uqbar. Neither did the general index of Bioy&#x27;s encyclopedia register that name. The following day, Carlos Mastronardi (to whom I had related the matter) noticed the black and gold covers of the Anglo-American Cyclopaedia in a bookshop on Corrientes and Talcahuano... He entered and examined Volume XL VI. Of course, he did not find the slightest indication of Uqbar.</p>
-    </section>
-
-    <section id="section-ashe" class="text-section" data-section="2">
-      <div class="section-ornament"></div>
-      <h2 class="section-title reveal">Herbert Ashe</h2>
-      <p class="reveal"><span class="drop-cap">S</span>ome limited and waning memory of Herbert Ashe, an engineer of the southern railways, persists in the hotel at Adrogue, amongst the effusive honeysuckles and in the illusory depths of the mirrors.</p>
-      <p class="reveal">In his lifetime, he suffered from unreality, as do so many Englishmen; once dead, he is not even the ghost he was then.</p>
-      <p class="reveal">He was tall and listless and his tired rectangular beard had once been red. I understand he was a widower, without children. Every few years he would go to England, to visit (I judge from some photographs he showed us) a sundial and a few oaks. He and my father had entered into one of those close (the adjective is excessive) English friendships that begin by excluding confidences and very soon dispense with dialogue. They used to carry out an exchange of books and newspapers and engage in taciturn chess games...</p>
-      <p class="reveal">I remember him in the hotel corridor, with a mathematics book in his hand, sometimes looking at the irrecoverable colors of the sky.</p>
-      <p class="reveal">One afternoon, we spoke of the duodecimal system of numbering (in which twelve is written as 10). Ashe said that he was converting some kind of tables from the duodecimal to the sexagesimal system (in which sixty is written as 10). He added that the task had been entrusted to him by a Norwegian, in Rio Grande do Sui. We had known him for eight years and he had never mentioned his sojourn in that region... We talked of country life, of the capangas, of the Brazilian etymology of the word gaucho (which some old Uruguayans still pronounce gaucho) and nothing more was said-may God forgive me-of duodecimal functions.</p>
-      <p class="reveal">In September of 1937 (we were not at the hotel), Herbert Ashe died of a ruptured aneurysm. A few days before, he had received a sealed and certified package from Brazil. It was a book in large octavo. Ashe left it at the bar, where-months later-I found it. I began to leaf through it and experienced an astonished and airy feeling of vertigo which I shall not describe, for this is not the story of my emotions but of Uqbar and Tlön and <span class="glow-text">Orbis Tertius</span>.</p>
-      <p class="reveal">On one of the nights of Islam called the <span class="glow-text">Night of Nights</span>, the secret doors of heaven open wide and the water in the jars becomes sweeter; if those doors opened, I would not feel what I felt that afternoon.</p>
-    </section>
-
-    <section id="section-volume" class="text-section" data-section="3">
-      <div class="section-ornament"></div>
-      <h2 class="section-title reveal">The Eleventh Volume</h2>
-      <p class="reveal"><span class="drop-cap">T</span>he book was written in English and contained 1001 pages. On the yellow leather back I read these curious words which were repeated on the title page: <span class="glow-text">A First Encyclopaedia of Tlön</span>. Vol. XI. Hlaer to ]mzgr. There was no indication of date or place. On the first page and on a leaf of silk paper that covered one of the color plates there was stamped a blue oval with this inscription: <span class="glow-text">Orbis Tertius</span>.</p>
-      <p class="reveal">Two years before I had discovered, in a volume of a certain pirated encyclopedia, a superficial description of a nonexistent country; now chance afforded me something more precious and arduous.</p>
-      <p class="reveal">Now I held in my hands a vast methodical fragment of an unknown planet&#x27;s entire history, with its architecture and its playing cards, with the dread of its mythologies and the murmur of its languages, with its emperors and its seas, with its minerals and its birds and its fish, with its algebra and its fire, with its theological and metaphysical controversy. And all of it articulated, coherent, with no visible doctrinal intent or tone of parody.</p>
-      <p class="reveal">In the &quot;Eleventh Volume&quot; which I have mentioned, there are allusions to preceding and succeeding volumes. In an article in the N.R.F. which is now classic, Nestor Ibarra has denied the existence of those companion volumes; Ezequiel Martínez Estrada and Drieu La Rochelle have refuted that doubt, perhaps victoriously.</p>
-      <p class="reveal">The fact is that up to now the most diligent inquiries have been fruitless. In vain we have upended the libraries of the two Americas and of Europe. Alfonso Reyes, tired of these subordinate sleuthing procedures, proposes that we should all undertake the task of reconstructing the many and weighty tomes that are lacking: ex ungue leonem. He calculates, half in earnest and half jokingly, that a generation of tlönistas should be sufficient.</p>
-      <p class="reveal">This venturesome computation brings us back to the fundamental problem: Who are the inventors of Tlön? The plural is inevitable, because the hypothesis of a lone inventor-an infinite Leibniz laboring away darkly and modestly-has been unanimously discounted.</p>
-      <p class="reveal">It is conjectured that this brave new world is the work of a secret society of astronomers, biologists, engineers, metaphysicians, poets, chemists, algebraists, moralists, painters, geometers... directed by an obscure man of genius. Individuals mastering these diverse disciplines are abundant, but not so those capable of inventiveness and less so those capable of subordinating that inventiveness to a rigorous and systematic plan.</p>
-      <p class="reveal">This plan is so vast that each writer&#x27;s contribution is infinitesimal. At first it was believed that Tlön was a mere chaos, an irresponsible license of the imagination; now it is known that it is a cosmos and that the intimate laws which govern it have been formulated, at least provisionally.</p>
-      <p class="reveal">Let it suffice for me to recall that the apparent contradictions of the Eleventh Volume are the fundamental basis for the proof that the other volumes exist, so lucid and exact is the order observed in it.</p>
-      <p class="reveal">The popular magazines, with pardonable excess, have spread news of the zoology and topography of Tlön; I think its transparent tigers and towers of blood perhaps do not merit the continued attention of all men. I shall venture to request a few minutes to expound its concept of the universe.</p>
-    </section>
-
-    <section id="section-language" class="text-section" data-section="4">
-      <div class="section-ornament"></div>
-      <h2 class="section-title reveal">The Languages of Tlön</h2>
-      <p class="reveal"><span class="drop-cap">H</span>ume noted for all time that Berkeley&#x27;s arguments did not admit the slightest refutation nor did they cause the slightest conviction. This dictum is entirely correct in its application to the earth, but entirely false in Tlön.</p>
-      <p class="reveal">The nations of this planet are congenitally idealist. Their language and the derivations of their language-religion, letters, metaphysics-all presuppose idealism.</p>
-      <p class="reveal">The world for them is not a concourse of objects in space; it is a heterogeneous series of independent acts. It is successive and temporal, not spatial.</p>
-      <p class="reveal">There are no nouns in Tlön&#x27;s conjectural Ursprache, from which the &quot;present&quot; languages and the dialects are derived: there are impersonal verbs, modified by monosyllabic suffixes (or prefixes) with an adverbial value. For example: there is no word corresponding to the word &quot;moon,&quot; but there is a verb which in English would be &quot;to moon&quot; or &quot;to moonate.&quot; &quot;The moon rose above the river&quot; is <span class="glow-text">hlor u fang axaxaxas mlo</span>, or literally: &quot;<span class="glow-text">upward behind the onstreaming it mooned</span>.&quot;</p>
-      <p class="reveal">The preceding applies to the languages of the southern hemisphere. In those of the northern hemisphere (on whose Ursprache there is very little data in the Eleventh Volume) the prime unit is not the verb, but the monosyllabic adjective.</p>
-      <p class="reveal">The noun is formed by an accumulation of adjectives. They do not say &quot;moon,&quot; but rather &quot;<span class="glow-text">round airy-light on dark</span>&quot; or &quot;pale-orangeof-the-sky&quot; or any other such combination. In the example selected the mass of adjectives refers to a real object, but this is purely fortuitous. The literature of this hemisphere (like Meinong&#x27;s subsistent world) abounds in ideal objects, which are convoked and dissolved in a moment, according to poetic needs. At times they are determined by mere simultaneity.</p>
-      <p class="reveal">There are objects composed of two terms, one of visual and another of auditory character: the color of the rising sun and the faraway cry of a bird. There are objects of many terms: the sun and the water on a swimmer&#x27;s chest, the vague tremulous rose color we see with our eyes closed, the sensation of being carried along by a river and also by sleep. These second-degree objects can be combined with others; through the use of certain abbreviations, the process is practically infinite.</p>
-      <p class="reveal">There are famous poems made up of one enormous word. This word forms a poetic object created by the author. The fact that no one believes in the reality of nouns paradoxically causes their number to be unending.</p>
-      <p class="reveal">The languages of Tlön&#x27;s northern hemisphere contain all the nouns of the Indo-European languages-and many others as well.</p>
-      <p class="reveal">It is no exaggeration to state that the classic culture of Tlön comprises only one discipline: psychology. All others are subordinated to it.</p>
-      <p class="reveal">I have said that the men of this planet conceive the universe as a series of mental processes which do not develop in space but successively in time.</p>
-      <p class="reveal">Spinoza ascribes to his inexhaustible divinity the attributes of extension and thought; no one in Tlön would understand the juxtaposition of the first (which is typical only of certain states} and the second-which is a perfect synonym of the cosmos. In other words, they do not conceive that the spatial persists in time.</p>
-      <p class="reveal">The perception of a cloud of smoke on the horizon and then of the burning field and then of the half-extinguished cigarette that produced the blaze is considered an example of association of ideas.</p>
-      <p class="reveal">This monism or complete idealism invalidates all science. If we explain (or judge) a fact, we connect it with another; such linking, in Tlön, is a later state of the subject which cannot affect or illuminate the previous state.</p>
-      <p class="reveal">Every mental state is irreducible: the mere fact of naming it-i.e., of classifying it-implies a falsification. From which it can be deduced that there are no sciences on Tlön, not even reasoning. The paradoxical truth is that they do exist, and in almost uncountable number.</p>
-      <p class="reveal">The same thing happens with philosophies as happens with nouns in the northern hemisphere. The fact that every philosophy is by definition a dialectical game, a Philosophic des Als Ob, has caused them to multiply. There is an abundance of incredible systems of pleasing design or sensational type.</p>
-      <p class="reveal">The metaphysicians of Tlön do not seek for the truth or even for verisimilitude, but rather for the astounding. They judge that metaphysics is a branch of fantastic literature.</p>
-      <p class="reveal">They know that a system is nothing more than the subordination of all aspects of the universe to any one such aspect. Even the phrase &quot;all aspects&quot; is rejectable, for it supposes the impossible addition of the present and of all past moments. Neither is it licit to use the plural &quot;past moments,&quot; since it supposes another impossible operation...</p>
-      <p class="reveal">One of the schools of Tlön goes so far as to negate time: it reasons that the present is indefinite, that the future has no reality other than as a present hope, that the past has no reality other than as a present memory.</p>
-      <p class="reveal">Another school declares that all time has already transpired and that our life is only the crepuscular and no doubt falsified and mutilated memory or reflection of an irrecoverable process.</p>
-      <p class="reveal">Another, that the history of the universe-and in it our lives and the most tenuous detail of our lives-is the scripture produced by a subordinate god in order to communicate with a demon.</p>
-      <p class="reveal">Another, that the universe is comparable to those cryptographs in which not all the symbols are valid and that only what happens every three hundred nights is true.</p>
-      <p class="reveal">Another, that while we sleep here, we are awake elsewhere and that in this way every man is two men.</p>
-    </section>
-
-    <section id="section-coins" class="text-section" data-section="5">
-      <div class="section-ornament"></div>
-      <h2 class="section-title reveal">The Nine Copper Coins</h2>
-      <p class="reveal"><span class="drop-cap">A</span>mongst the doctrines of Tlön, none has merited the scandalous reception accorded to materialism.</p>
-      <p class="reveal">Some thinkers have formulated it with less clarity than fervor, as one might put forth a paradox.</p>
-      <p class="reveal">In order to facilitate the comprehension of this inconceivable thesis, a heresiarch of the eleventh century devised the sophism of the nine copper coins, whose scandalous renown is in Tlön equivalent to that of the Eleatic paradoxes.</p>
-      <p class="reveal">There are many versions of this &quot;specious reasoning,&quot; which vary the number of coins and the number of discoveries; the following is the most common: On Tuesday, X crosses a deserted road and loses nine copper coins. On Thursday, Y finds in the road four coins, somewhat rusted by Wednesday&#x27;s rain. On Friday, Z discovers three coins in the road. On Friday morning, X finds two coins in the corridor of his bouse.</p>
-      <p class="reveal">The heresiarch would deduce from this story the reality-i.e., the continuity-of the nine coins which were recovered. It is absurd (he affirmed) to imagine that four of the coins have not existed between Tuesday and Thursday, three between Tuesday and Friday afternoon, two between Tuesday and Friday morning. It is logical to think that they have existed-at least in some secret way, hidden from the comprehension of men-at every moment of those three periods.</p>
-      <p class="reveal">The language of Tlön resists the formulation of this paradox; most people did not even understand it.</p>
-      <p class="reveal">The defenders of common sense at first did no more than negate the veracity of the anecdote. They repeated that it was a verbal fallacy, based on the rash application of two neologisms not authorized by usage and alien to all rigorous thought: the verbs &quot;find&quot; and &quot;lose,&quot; which beg the question, because they presuppose the identity of the first and of the last nine coins.</p>
-      <p class="reveal">They recalled that all nouns (man, coin, Thursday, Wednesday, rain) have only a metaphorical value.</p>
-      <p class="reveal">They denounced the treacherous circumstance &quot;somewhat rusted by Wednesday&#x27;s rain,&quot; which presupposes what is trying to be demonstrated: the persistence of the four coins from Tuesday to Thursday.</p>
-      <p class="reveal">They explained that equality is one thing and identity another, and formulated a kind of reductio ad absurdum: the hypothetical case of nine men who on nine successive nights suffer a severe pain. Would it not be ridiculous-they questioned-to pretend that this pain is one and the same? They said that the heresiarch was prompted only by the blasphemous intention of attributing the divine category of being to some simple coins and that at times he negated plurality and at other times did not.</p>
-      <p class="reveal">They argued: if equality implies identity, one would also have to admit that the nine coins are one.</p>
-      <p class="reveal">Unbelievably, these refutations were not definitive. A hundred years after the problem was stated, a thinker no less brilliant than the heresiarch but of orthodox tradition formulated a very daring hypothesis.</p>
-      <p class="reveal">This happy conjecture affirmed that there is only one subject, that this indivisible subject is every being in the universe and that these beings are the organs and masks of the divinity. X is Y and is Z. Z discovers three coins because he remembers that X lost them; X finds two in the corridor because he remembers that the others have been found...</p>
-      <p class="reveal">The Eleventh Volume suggests that three prime reasons determined the complete victory of this idealist pantheism. The first, its repudiation of solipsism; the second, the possibility of preserving the psychological basis of the sciences; the third, the possibility of preserving the cult of the gods.</p>
-      <p class="reveal">Schopenhauer (the passionate and lucid Schopenhauer) formulates a very similar doctrine in the first volume of Parerga und Paralipomena.</p>
-      <p class="reveal">The geometry of Tlön comprises two somewhat different disciplines: the visual and the tactile. The latter corresponds to our own geometry and is subordinated to the first.</p>
-      <p class="reveal">The basis of visual geometry is the surface, not the point. This geometry disregards parallel lines and declares that man in his movement modifies the forms which surround him.</p>
-      <p class="reveal">The basis of its arithmetic is the notion of indefinite numbers. They emphasize the importance of the concepts of greater and lesser, which our mathematicians symbolize as &gt; and &lt;. They maintain that the operation of counting modifies quantities and converts them from indefinite into definite sums.</p>
-      <p class="reveal">The fact that several individuals who count the same quantity should obtain the same result is, for the psychologists, an example of association of ideas or of a good exercise of memory.</p>
-      <p class="reveal">We already know that in Tl&#246;n the subject of knowledge is one and eternal. In literary practices the idea of a single subject is also all-powerful.</p>
-      <p class="reveal">It is uncommon for books to be signed. The concept of plagiarism does not exist: it has been established that all works are the creation of one author, who is atemporal and anonymous.</p>
-      <p class="reveal">The critics often invent authors: they select two dissimilar works -the Tao Te Ching and the 1001 Nights, say-attribute them to the same writer and then determine most scrupulously the psychology of this interesting homme de lettres...</p>
-    </section>
-
-    <section id="section-hronir" class="text-section" data-section="6">
-      <div class="section-ornament"></div>
-      <h2 class="section-title reveal">The Hrönir</h2>
-      <p class="reveal"><span class="drop-cap">T</span>heir books are also different.</p>
-      <p class="reveal">Works of fiction contain a single plot, with all its imaginable permutations.</p>
-      <p class="reveal">Those of a philosophical nature invariably include both the thesis and the antithesis, the rigorous pro and con of a doctrine. A book which does not contain its counterbook is considered incomplete.</p>
-      <p class="reveal">Centuries and centuries of idealism have not failed to influence reality. In the most ancient regions of Tl&#246;n, the duplication of lost objects is not infrequent.</p>
-      <p class="reveal">Two persons look for a pencil; the first finds it and says nothing; the second finds a second pencil, no less real, but closer to his expectations. These secondary objects are called hronir and are, though awkward in form, somewhat longer.</p>
-      <p class="reveal">Until recently, the hronir were the accidental products of distraction and forgetfulness. It seems unbelievable that their methodical production dates back scarcely a hundred years, but this is what the Eleventh Volume tells us.</p>
-      <p class="reveal">The first efforts were unsuccessful. However, the modus operandi merits description.</p>
-      <p class="reveal">The director of one of the state prisons told his inmates that there were certain tombs in an ancient river bed and promised freedom to whoever might make an important discovery. During the months preceding the excavation the inmates were shown photographs of what they were to find. This first effort proved that expectation and anxiety can be inhibitory; a week&#x27;s work with pick and shovel did not manage to unearth anything in the way of a hron except a rusty wheel of a period posterior to the experiment. But this was kept in secret and the process was repeated later in four schools. In three of them the failure was almost complete; in the fourth (whose director died accidentally during the first excavations) the students unearthed-or produced -a gold mask, an archaic sword, two or three clay urns and the moldy and mutilated torso of a king whose chest bore an inscription which it has not yet been possible to decipher.</p>
-      <p class="reveal">Thus was discovered the unreliability of witnesses who knew of the experimental nature of the search... Mass investigations produce contradictory objects; now individual and almost improvised jobs are preferred.</p>
-      <p class="reveal">The methodical fabrication of hronir (says the Eleventh Volume) has performed prodigious services for archaeologists. It has made possible the interrogation and even the modification of the past, which is now no less plastic and docile than the future.</p>
-      <p class="reveal">Curiously, the hronir of second and third degree-the hronir derived from another hron, those derived from the hrön of a hrön-exaggerate the aberrations of the initial one; those of fifth degree are almost uniform; those of ninth degree become confused with those of the second; in those of the eleventh there is a purity of line not found in the original. The process is cyclical: the hrön of twelfth degree begins to fall off in quality.</p>
-      <p class="reveal">Stranger and more pure than any hron is, at times, the ur: the object produced through suggestion, educed by hope. The great golden mask I have mentioned is an illustrious example.</p>
-      <p class="reveal">Things become duplicated in Tl&#246;n; they also tend to become effaced and lose their details when they are forgotten. A classic example is the doorway which survived so long as it was visited by a beggar and disappeared at his death. At times some birds, a horse, have saved the ruins of an amphitheater.</p>
-    </section>
-
-    <section id="section-postscript" class="text-section" data-section="7">
-      <div class="section-ornament"></div>
-      <h2 class="section-title reveal">Postscript</h2>
-      <p class="reveal"><span class="drop-cap">I</span> reproduce the preceding article just as it appeared in the Anthology of Fantastic Literature (1940), with no omission other than that of a few metaphors and a kind of sarcastic summary which now seems frivolous.</p>
-      <p class="reveal">So many things have happened since then... I shall do no more than recall them here.</p>
-      <p class="reveal">In March of 1941 a letter written by Gunnar Erfjord was discovered in a book by Hinton which had belonged to Herbert Ashe. The envelope bore a cancellation from Ouro Preto; the letter completely elucidated the mystery of Tlön. Its text corroborated the hypotheses of Martinez Estrada.</p>
-      <p class="reveal">One night in Lucerne or in London, in the early seventeenth century, the splendid history has its beginning.</p>
-      <p class="reveal">A secret and benevolent society (amongst whose members were Dalgamo and later George Berkeley) arose to invent a country. Its vague initial program included &quot;hermetic studies,&quot; philanthropy and the cabala. From this first period dates the curious book by Andrea. After a few years of secret conclaves and premature syntheses it was understood that one generation was not sufficient to give articulate form to a country. They resolved that each of the masters should elect a disciple who would continue his work.</p>
-      <p class="reveal">This hereditary arrangement prevailed; after an interval of two centuries the persecuted fraternity sprang up again in America.</p>
-      <p class="reveal">In 1824, in Memphis (Tennessee), one of its affiliates conferred with the ascetic millionaire Ezra Buckley.</p>
-      <p class="reveal">The latter, somewhat disdainfully, let him speak-and laughed at the plan&#x27;s modest scope. He told the agent that in America it was absurd to invent a country and proposed the invention of a planet. To this gigantic idea he added another, a product of his nihilism: that of keeping the enormous enterprise secret. At that time the twenty volumes of the Encyclopaedia Britannica were circulating in the United States; Buckley suggested that a methodical encyclopedia of the imaginary planet be written. He was to leave them his mountains of gold, his navigable rivers, his pasture lands roamed by cattle and buffalo, his Negroes, his brothels and his dollars, on one condition: &quot;The work will make no pact with the impostor Jesus Christ.&quot;</p>
-      <p class="reveal">Buckley did not believe in God, but he wanted to demonstrate to this nonexistent God that mortal man was capable of conceiving a world.</p>
-      <p class="reveal">Buckley was poisoned in Baton Rouge in 1828; in 1914 the society delivered to its collaborators, some three hundred in number, the last volume of the First Encyclopedia of Tl&#246;n. The edition was a secret one; its forty volumes (the vastest undertaking ever carried out by man) would be the basis for another more detailed edition, written not in English but in one of the languages of Tl&#246;n. This revision of an illusory world, was called, provisionally, <span class="glow-text">Orbis Tertius</span> and one of its modest demiurgi was Herbert Ashe, whether as an agent of Gunnar Erfjord or as an affiliate, I do not know. His having received a copy of the Eleventh Volume would seem to favor the latter assumption. But what about the others?</p>
-      <p class="reveal">In 1942 events became more intense.</p>
-      <p class="reveal">I recall one of the first of these with particular clarity and it seems that I perceived then something of its premonitory character.</p>
-      <p class="reveal">It happened in an apartment on Laprida Street, facing a high and light balcony which looked out toward the sunset. Princess Faucigny Lucinge had received her silverware from Poitiers. From the vast depths of a box embellished with foreign stamps, delicate immobile objects emerged: silver from Utrecht and Paris covered with hard heraldic fauna, and a samovar.</p>
-      <p class="reveal">Amongst them-with the perceptible and tenuous tremor of a sleeping bird-a compass vibrated mysteriously. The Princess did not recognize it. Its blue needle longed for magnetic north; its metal case was concave in shape; the letters around its edge corresponded to one of the alphabets of Tlön.</p>
-      <p class="reveal">Such was the first intrusion of this fantastic world into the world of reality.</p>
-      <p class="reveal">I am still troubled by a stroke of chance which made me the witness of the second intrusion as well.</p>
-      <p class="reveal">It happened some months later, at a country store owned by a Brazilian in Cuchilla Negra.</p>
-      <p class="reveal">Amorim and I were returning from Sant&#x27; Anna. The River Tacuarembó had flooded and we were obliged to sample (and endure) the proprietor&#x27;s rudimentary hospitality. He provided us with some creaking cots in a large room cluttered with barrels and hides.</p>
-      <p class="reveal">We went to bed, but were kept from sleeping until dawn by the drunken ravings of an unseen neighbor, who intermingled inextricable insults with snatches of milongas-or rather with snatches of the same milonga. As might be supposed, we attributed this insistent uproar to the store owner&#x27;s fiery cane liquor.</p>
-      <p class="reveal">By daybreak, the man was dead in the hallway. The roughness of his voice had deceived us: he was only a youth.</p>
-      <p class="reveal">In his delirium a few coins had fallen from his belt, along with a cone of bright metal, the size of a die. In vain a boy tried to pick up this cone. A man was scarcely able to raise it from the ground.</p>
-      <p class="reveal">I held it in my hand for a few minutes; I remember that its weight was intolerable and that after it was removed, the feeling of oppressiveness remained.</p>
-      <p class="reveal">I also remember the exact circle it pressed into my palm.</p>
-      <p class="reveal">This sensation of a very small and at the same time extremely heavy object produced a disagreeable impression of repugnance and fear.</p>
-      <p class="reveal">One of the local men suggested we throw it into the swollen river; Amorim acquired it for a few pesos.</p>
-      <p class="reveal">No one knew anything about the dead man, except that &quot;he came from the border.&quot;</p>
-      <p class="reveal">These small, very heavy cones (made from a metal which is not of this world) are images of the divinity in certain regions of Tlön.</p>
-      <p class="reveal">Here I bring the personal part of my narrative to a close.</p>
-      <p class="reveal">The rest is in the memory (if not in the hopes or fears) of all my readers.</p>
-      <p class="reveal">Let it suffice for me to recall or mention the following facts, with a mere brevity of words which the reflective recollection of all will enrich or amplify.</p>
-      <p class="reveal">Around 1944, a person doing research for the newspaper The American (of Nashville, Tennessee) brought to light in a Memphis library the forty volumes of the First Encyclopedia of Tlön.</p>
-      <p class="reveal">Even today there is a controversy over whether this discovery was accidental or whether it was permitted by the directors of the still nebulous <span class="glow-text">Orbis Tertius</span>. The latter is most likely.</p>
-      <p class="reveal">Some of the incredible aspects of the Eleventh Volume (for example, the multiplication of the hrönir) have been eliminated or attenuated in the Memphis copies; it is reasonable to imagine that these omissions follow the plan of exhibiting a world which is not too incompatible with the real world.</p>
-      <p class="reveal">The dissemination of objects from Tlön over different countries would complement this plan...</p>
-      <p class="reveal">The fact is that the international press infinitely proclaimed the &quot;find.&quot;</p>
-      <p class="reveal">Manuals, anthologies, summaries, literal versions, authorized re-editions and pirated editions of the Greatest Work of Man flooded and still flood the earth.</p>
-      <p class="reveal">Almost immediately, reality yielded on more than one account.</p>
-      <p class="reveal">The truth is that it longed to yield.</p>
-      <p class="reveal">Ten years ago any symmetry with a semblance of order-dialectical materialism, anti-Semitism, Nazism-was sufficient to entrance the minds of men.</p>
-      <p class="reveal">How could one do other than submit to Tlön, to the minute and vast evidence of an orderly planet?</p>
-      <p class="reveal">It is useless to answer that reality is also orderly.</p>
-      <p class="reveal">Perhaps it is, but in accordance with divine laws-I translate: inhuman laws-which we never quite grasp.</p>
-      <p class="reveal">Tlön is surely a labyrinth, but it is a labyrinth devised by men, <span class="glow-text">a labyrinth destined to be deciphered by men</span>.</p>
-      <p class="reveal">The contact and the habit of Tl&#246;n have disintegrated this world.</p>
-      <p class="reveal">Enchanted by its rigor, humanity forgets over and again that it is a rigor of chess masters, not of angels.</p>
-      <p class="reveal">Already the schools have been invaded by the (conjectural) &quot;primitive language&quot; of Tl&#246;n; already the teaching of its harmonious history (filled with moving episodes) has wiped out the one which governed in my childhood; already a fictitious past occupies in our memories the place of another, a past of which we know nothing with certainty-not even that it is false.</p>
-      <p class="reveal">Numismatology, pharmacology and archaeology have been reformed. I understand that biology and mathematics also await their avatars...</p>
-      <p class="reveal">A scattered dynasty of solitary men has changed the face of the world. Their task continues.</p>
-      <p class="reveal">If our forecasts are not in error, a hundred years from now someone will discover the hundred volumes of the Second Encyclopedia of Tl&#246;n.</p>
-      <p class="reveal">Then English and French and mere Spanish will disappear from the globe.</p>
-      <p class="reveal">The world will be Tl&#246;n.</p>
-      <p class="reveal">I pay no attention to all this and go on revising, in the still days at the Adrogue hotel, an uncertain Quevedian translation (which I do not intend to publish) of Browne&#x27;s Urn Burial.</p>
-    </section>
-
-  <footer class="footer">
-    <div class="ornament">✧ ✩ ✧</div>
-    <p>Tlön, Uqbar, Orbis Tertius — Jorge Luis Borges, 1940</p>
-    <p>Translated by J. E. I.</p>
+  <footer class="gallery-footer">
+    <p>✧ ✩ ✧</p>
   </footer>
 
 </div>
 
 <script>
-(function() {
-  'use strict';
-
-  var root = document.documentElement;
-  var body = document.body;
-  var paperTexture = document.querySelector('.paper-texture');
-  var labyrinth = document.querySelector('.labyrinth-container');
-
-  var bgStops = [
-    { r: 26, g: 20, b: 16 },
-    { r: 20, g: 18, b: 22 },
-    { r: 13, g: 17, b: 23 },
-    { r: 8, g: 10, b: 18 },
-    { r: 5, g: 5, b: 16 },
-    { r: 5, g: 5, b: 16 }
+(function () {
+  // ===== Tree Data =====
+  var CONSTELLATION_TREE = [
+    {
+      id: 'tlon', root: true,
+      title: 'Tlön, Uqbar, Orbis Tertius',
+      author: 'Jorge Luis Borges',
+      teaser: 'A mirror, an encyclopedia, and the invention of an imaginary planet that devours the real world.',
+      href: 'tlon.html',
+      x: 50, y: 95,
+      children: ['babel', 'garden', 'menard']
+    },
+    {
+      id: 'babel',
+      title: 'The Library of Babel',
+      author: 'Jorge Luis Borges',
+      teaser: 'An infinite library of hexagonal galleries containing every possible book ever written.',
+      href: 'library-of-babel.html',
+      x: 20, y: 84,
+      children: ['aleph', 'lottery']
+    },
+    {
+      id: 'garden',
+      title: 'The Garden of Forking Paths',
+      author: 'Jorge Luis Borges',
+      teaser: 'A spy\'s confession becomes a meditation on infinite branching timelines.',
+      href: 'garden-of-forking-paths.html',
+      x: 50, y: 84,
+      children: ['death-compass', 'form-sword']
+    },
+    {
+      id: 'menard',
+      title: 'Pierre Menard, Author of the Quixote',
+      author: 'Jorge Luis Borges',
+      teaser: 'A man undertakes the impossible task of rewriting Don Quixote word for word.',
+      href: null,
+      x: 80, y: 84,
+      children: ['funes']
+    },
+    {
+      id: 'aleph',
+      title: 'The Aleph',
+      author: 'Jorge Luis Borges',
+      teaser: 'In a Buenos Aires cellar, a point in space contains all other points simultaneously.',
+      href: 'the-aleph.html',
+      x: 14, y: 72,
+      children: ['circular-ruins']
+    },
+    {
+      id: 'lottery',
+      title: 'The Lottery in Babylon',
+      author: 'Jorge Luis Borges',
+      teaser: 'A lottery grows to encompass all of reality, its Company an omnipotent secret order.',
+      href: null,
+      x: 28, y: 72,
+      children: []
+    },
+    {
+      id: 'death-compass',
+      title: 'Death and the Compass',
+      author: 'Jorge Luis Borges',
+      teaser: 'A detective pursues a pattern of murders toward a geometrically perfect trap.',
+      href: null,
+      x: 42, y: 72,
+      children: []
+    },
+    {
+      id: 'form-sword',
+      title: 'The Form of the Sword',
+      author: 'Jorge Luis Borges',
+      teaser: 'A scarred man recounts a tale of betrayal from the Irish wars of independence.',
+      href: null,
+      x: 58, y: 72,
+      children: ['traitor-hero']
+    },
+    {
+      id: 'funes',
+      title: 'Funes the Memorious',
+      author: 'Jorge Luis Borges',
+      teaser: 'A man who remembers everything discovers the unbearable weight of perfect memory.',
+      href: null,
+      x: 80, y: 72,
+      children: []
+    },
+    {
+      id: 'circular-ruins',
+      title: 'The Circular Ruins',
+      author: 'Jorge Luis Borges',
+      teaser: 'A man dreams another man into existence, only to face a terrible revelation.',
+      href: null,
+      x: 14, y: 60,
+      children: []
+    },
+    {
+      id: 'traitor-hero',
+      title: 'Theme of the Traitor and the Hero',
+      author: 'Jorge Luis Borges',
+      teaser: 'History is revealed as theater, a conspiracy to preserve a hero\'s legend.',
+      href: null,
+      x: 58, y: 60,
+      children: ['penal']
+    },
+    {
+      id: 'penal',
+      title: 'In the Penal Colony',
+      author: 'Franz Kafka',
+      teaser: 'A machine of exquisite justice inscribes the sentence upon the condemned man\'s body.',
+      href: 'in-the-penal-colony.html',
+      x: 58, y: 48,
+      children: ['hunger-artist', 'before-law']
+    },
+    {
+      id: 'hunger-artist',
+      title: 'A Hunger Artist',
+      author: 'Franz Kafka',
+      teaser: 'A professional faster discovers that his art has become obsolete in a world of spectacle.',
+      href: null,
+      x: 45, y: 36,
+      children: []
+    },
+    {
+      id: 'before-law',
+      title: 'Before the Law',
+      author: 'Franz Kafka',
+      teaser: 'A man waits his entire life before an open door, never daring to enter.',
+      href: null,
+      x: 70, y: 36,
+      children: ['patriotism']
+    },
+    {
+      id: 'patriotism',
+      title: 'Patriotism',
+      author: 'Yukio Mishima',
+      teaser: 'A young lieutenant and his wife face the ceremonial beauty of an impossible choice.',
+      href: 'patriotism.html',
+      x: 70, y: 24,
+      children: ['omelas']
+    },
+    {
+      id: 'omelas',
+      title: 'The Ones Who Walk Away from Omelas',
+      author: 'Ursula K. Le Guin',
+      teaser: 'A radiant city of joy rests upon a single, unforgivable secret.',
+      href: null,
+      x: 70, y: 12,
+      children: []
+    }
   ];
 
-  var textStops = [
-    { r: 212, g: 197, b: 169 },
-    { r: 210, g: 190, b: 155 },
-    { r: 201, g: 169, b: 110 },
-    { r: 210, g: 200, b: 185 },
-    { r: 224, g: 220, b: 212 },
-    { r: 224, g: 220, b: 212 }
-  ];
+  // ===== Lookup Maps =====
+  var nodeMap = {};
+  var parentOf = {};
+  var depthOf = {};
 
-  var accentStops = [
-    { r: 139, g: 115, b: 85 },
-    { r: 150, g: 130, b: 95 },
-    { r: 160, g: 140, b: 100 },
-    { r: 170, g: 150, b: 110 },
-    { r: 180, g: 160, b: 130 },
-    { r: 180, g: 160, b: 130 }
-  ];
+  CONSTELLATION_TREE.forEach(function (n) { nodeMap[n.id] = n; });
+  CONSTELLATION_TREE.forEach(function (n) {
+    (n.children || []).forEach(function (cid) { parentOf[cid] = n.id; });
+  });
 
-  function lerpColor(stops, t) {
-    var n = stops.length - 1;
-    var i = Math.min(Math.floor(t * n), n - 1);
-    var f = (t * n) - i;
-    var a = stops[i], b = stops[i + 1];
-    return {
-      r: Math.round(a.r + (b.r - a.r) * f),
-      g: Math.round(a.g + (b.g - a.g) * f),
-      b: Math.round(a.b + (b.b - a.b) * f)
-    };
+  // Compute depths
+  function computeDepth(id) {
+    if (depthOf[id] !== undefined) return depthOf[id];
+    if (!parentOf[id]) { depthOf[id] = 0; return 0; }
+    depthOf[id] = computeDepth(parentOf[id]) + 1;
+    return depthOf[id];
+  }
+  CONSTELLATION_TREE.forEach(function (n) { computeDepth(n.id); });
+
+  // ===== localStorage State =====
+  var STORAGE_KEY = 'constellation-read';
+
+  function loadReadState() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) return new Set(JSON.parse(raw));
+    } catch (e) { /* ignore */ }
+    return new Set();
   }
 
-  function rgb(c) { return 'rgb(' + c.r + ',' + c.g + ',' + c.b + ')'; }
+  function saveReadState(s) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(s)));
+    } catch (e) { /* ignore */ }
+  }
 
-  var ticking = false;
+  var readSet = loadReadState();
 
-  function updateOnScroll() {
-    var scrollTop = window.scrollY;
-    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    var progress = docHeight > 0 ? Math.min(scrollTop / docHeight, 1) : 0;
+  // ===== Visibility =====
+  function isVisible(node) {
+    if (node.root) return true;
+    var pid = parentOf[node.id];
+    return pid !== undefined && readSet.has(pid);
+  }
 
-    root.style.setProperty('--progress', progress.toFixed(4));
+  // ===== Rendering =====
+  var container = document.querySelector('.constellation');
+  var svgNS = 'http://www.w3.org/2000/svg';
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    var bg = lerpColor(bgStops, progress);
-    var text = lerpColor(textStops, progress);
-    var accent = lerpColor(accentStops, progress);
+  function renderConstellation(revealIds) {
+    revealIds = revealIds || new Set();
+    container.innerHTML = '';
 
-    root.style.setProperty('--bg', rgb(bg));
-    root.style.setProperty('--text', rgb(text));
-    root.style.setProperty('--accent', rgb(accent));
-    body.style.backgroundColor = rgb(bg);
+    // Create SVG
+    var svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('preserveAspectRatio', 'none');
+    var defs = document.createElementNS(svgNS, 'defs');
+    var filter = document.createElementNS(svgNS, 'filter');
+    filter.setAttribute('id', 'glow');
+    var blur = document.createElementNS(svgNS, 'feGaussianBlur');
+    blur.setAttribute('stdDeviation', '2');
+    blur.setAttribute('result', 'coloredBlur');
+    var merge = document.createElementNS(svgNS, 'feMerge');
+    var mn1 = document.createElementNS(svgNS, 'feMergeNode');
+    mn1.setAttribute('in', 'coloredBlur');
+    var mn2 = document.createElementNS(svgNS, 'feMergeNode');
+    mn2.setAttribute('in', 'SourceGraphic');
+    merge.appendChild(mn1);
+    merge.appendChild(mn2);
+    filter.appendChild(blur);
+    filter.appendChild(merge);
+    defs.appendChild(filter);
+    svg.appendChild(defs);
+    container.appendChild(svg);
 
-    var starOpacity = Math.max(0, Math.min(1, (progress - 0.3) * 2.5));
-    root.style.setProperty('--star-opacity', starOpacity.toFixed(3));
+    // Track node elements for line drawing
+    var nodeElements = {};
 
-    if (paperTexture) {
-      paperTexture.style.opacity = Math.max(0, 0.03 * (1 - progress * 2)).toFixed(4);
-    }
+    // Create nodes
+    var revealDelay = 0;
+    CONSTELLATION_TREE.forEach(function (node) {
+      var vis = isVisible(node);
+      var isRead = readSet.has(node.id);
+      var isRevealing = revealIds.has(node.id);
 
-    if (labyrinth) {
-      if (progress > 0.4) {
-        labyrinth.classList.add('visible');
+      var div = document.createElement('div');
+      div.className = 'node';
+      div.setAttribute('data-id', node.id);
+      div.setAttribute('data-depth', depthOf[node.id] || 0);
+
+      if (!vis) {
+        div.classList.add('node--hidden');
+      } else if (isRevealing && !reducedMotion) {
+        div.classList.add('node--revealing');
+        div.style.animationDelay = (revealDelay * 0.3) + 's';
+        revealDelay++;
       } else {
-        labyrinth.classList.remove('visible');
+        div.classList.add('node--visible');
       }
+
+      if (isRead) div.classList.add('node--read');
+
+      div.style.left = node.x + '%';
+      div.style.top = node.y + '%';
+      div.style.order = node.y;
+
+      // Star dot
+      var star = document.createElement('div');
+      star.className = 'node-star';
+      div.appendChild(star);
+
+      // Checkmark
+      if (vis) {
+        var check = document.createElement('button');
+        check.className = 'node-check';
+        check.setAttribute('aria-label', isRead ? 'Mark as unread' : 'Mark as read');
+        check.textContent = '✓';
+        div.appendChild(check);
+      }
+
+      // Title link or span
+      if (node.href) {
+        var a = document.createElement('a');
+        a.className = 'node-link';
+        a.href = node.href;
+        var titleSpan = document.createElement('span');
+        titleSpan.className = 'node-title';
+        titleSpan.textContent = node.title;
+        a.appendChild(titleSpan);
+        div.appendChild(a);
+      } else {
+        var span = document.createElement('span');
+        span.className = 'node-link';
+        var titleSpan2 = document.createElement('span');
+        titleSpan2.className = 'node-title';
+        titleSpan2.textContent = node.title;
+        span.appendChild(titleSpan2);
+        div.appendChild(span);
+      }
+
+      // Author surname
+      var surname = node.author.split(' ').pop();
+      var authorEl = document.createElement('span');
+      authorEl.className = 'node-author';
+      authorEl.textContent = surname;
+      div.appendChild(authorEl);
+
+      container.appendChild(div);
+      nodeElements[node.id] = div;
+    });
+
+    // Compact header if upper nodes are visible
+    var minY = 100;
+    CONSTELLATION_TREE.forEach(function (node) {
+      if (isVisible(node)) minY = Math.min(minY, node.y);
+    });
+    var header = document.querySelector('.gallery-header');
+    if (minY < 50) {
+      header.classList.add('gallery-header--compact');
+    } else {
+      header.classList.remove('gallery-header--compact');
     }
 
-    ticking = false;
+    // Draw SVG lines after layout
+    requestAnimationFrame(function () {
+      updateLines(svg, nodeElements);
+    });
+
+    // ResizeObserver for line updates
+    if (window.ResizeObserver) {
+      var ro = new ResizeObserver(function () {
+        updateLines(svg, nodeElements);
+      });
+      ro.observe(container);
+      // Store for cleanup
+      container._resizeObserver = ro;
+    }
   }
 
-  window.addEventListener('scroll', function() {
-    if (!ticking) {
-      requestAnimationFrame(updateOnScroll);
-      ticking = true;
-    }
-  }, { passive: true });
+  function updateLines(svg, nodeElements) {
+    // Remove old lines
+    var oldLines = svg.querySelectorAll('line');
+    oldLines.forEach(function (l) { l.remove(); });
 
-  var revealObserver = new IntersectionObserver(function(entries) {
-    entries.forEach(function(entry) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-      }
+    var containerRect = container.getBoundingClientRect();
+    svg.setAttribute('viewBox', '0 0 ' + containerRect.width + ' ' + containerRect.height);
+
+    CONSTELLATION_TREE.forEach(function (node) {
+      (node.children || []).forEach(function (cid) {
+        var parentEl = nodeElements[node.id];
+        var childEl = nodeElements[cid];
+        if (!parentEl || !childEl) return;
+
+        var parentVis = !parentEl.classList.contains('node--hidden');
+        var childVis = !childEl.classList.contains('node--hidden');
+        if (!parentVis || !childVis) return;
+
+        var pRect = parentEl.getBoundingClientRect();
+        var cRect = childEl.getBoundingClientRect();
+
+        var x1 = pRect.left + pRect.width / 2 - containerRect.left;
+        var y1 = pRect.top + pRect.height / 2 - containerRect.top;
+        var x2 = cRect.left + cRect.width / 2 - containerRect.left;
+        var y2 = cRect.top + cRect.height / 2 - containerRect.top;
+
+        var line = document.createElementNS(svgNS, 'line');
+        line.setAttribute('x1', x1);
+        line.setAttribute('y1', y1);
+        line.setAttribute('x2', x2);
+        line.setAttribute('y2', y2);
+        line.setAttribute('stroke', 'rgba(201,169,110,0.3)');
+        line.setAttribute('stroke-width', '1');
+        line.setAttribute('filter', 'url(#glow)');
+        svg.appendChild(line);
+      });
     });
-  }, {
-    threshold: 0.1,
-    rootMargin: '0px 0px -60px 0px'
+  }
+
+  // ===== Interactions =====
+  container.addEventListener('click', function (e) {
+    var checkBtn = e.target.closest('.node-check');
+    if (!checkBtn) return;
+    e.preventDefault();
+    e.stopPropagation();
+
+    var nodeDiv = checkBtn.closest('.node');
+    var id = nodeDiv.getAttribute('data-id');
+
+    // Toggle read state
+    var newlyRevealed = new Set();
+    if (readSet.has(id)) {
+      readSet.delete(id);
+    } else {
+      readSet.add(id);
+      // Find children that will become visible
+      var node = nodeMap[id];
+      if (node && node.children) {
+        node.children.forEach(function (cid) {
+          if (!readSet.has(parentOf[cid]) || parentOf[cid] !== id) return;
+          newlyRevealed.add(cid);
+        });
+        // Actually, any child of this node is now visible
+        newlyRevealed = new Set(node.children);
+      }
+    }
+
+    saveReadState(readSet);
+    renderConstellation(newlyRevealed);
   });
 
-  document.querySelectorAll('.reveal').forEach(function(el) {
-    revealObserver.observe(el);
-  });
-
-  updateOnScroll();
+  // Initial render
+  renderConstellation();
 })();
 </script>
 
